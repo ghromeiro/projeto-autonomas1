@@ -270,6 +270,146 @@
             line-height: 1.7;
         }
 
+        .oferta-cta {
+            margin-top: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .oferta-cta p {
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 420px;
+        }
+
+        .oferta-botao {
+            margin-top: 0;
+            cursor: pointer;
+            background: #252321;
+            color: #f4f0ea;
+            font-family: "Inter", sans-serif;
+            font-weight: 400;
+        }
+
+        .oferta-botao:hover {
+            background: transparent;
+            color: #252321;
+        }
+
+        .oferta-dialog {
+            border: none;
+            padding: 0;
+            width: min(960px, 92vw);
+            max-height: 90vh;
+            margin: auto;
+            background: #f4f0ea;
+            color: #252321;
+        }
+
+        .oferta-dialog::backdrop {
+            background: rgba(37, 35, 33, 0.55);
+        }
+
+        .oferta-topo {
+            padding: 45px 45px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 20px;
+            border-bottom: 1px solid #d8d1c9;
+        }
+
+        .oferta-topo h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-weight: 400;
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 0.95;
+            margin-top: 18px;
+        }
+
+        .oferta-fechar {
+            background: none;
+            border: 1px solid #252321;
+            width: 42px;
+            height: 42px;
+            font-size: 20px;
+            cursor: pointer;
+            color: #252321;
+            flex-shrink: 0;
+        }
+
+        .oferta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .oferta-card {
+            padding: 40px 45px 45px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .oferta-card + .oferta-card {
+            border-left: 1px solid #d8d1c9;
+            background: #ebe5dc;
+        }
+
+        .oferta-card h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-weight: 400;
+            font-size: 34px;
+            line-height: 1;
+            margin: 18px 0 12px;
+        }
+
+        .oferta-preco {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 44px;
+            margin: 10px 0 4px;
+        }
+
+        .oferta-parcela {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .oferta-card ul {
+            list-style: none;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            flex-grow: 1;
+        }
+
+        .oferta-card li {
+            padding: 9px 0;
+            border-bottom: 1px solid #d8d1c9;
+        }
+
+        .oferta-card .hero-button {
+            margin-top: 0;
+        }
+
+        @media (max-width: 800px) {
+            .oferta-topo,
+            .oferta-card {
+                padding: 30px 25px;
+            }
+
+            .oferta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .oferta-card + .oferta-card {
+                border-left: none;
+                border-top: 1px solid #d8d1c9;
+            }
+        }
+
         .quote {
             min-height: 500px;
             display: flex;
@@ -549,6 +689,59 @@
                 </p>
             </article>
         </div>
+
+        <div class="oferta-cta">
+            <button class="hero-button oferta-botao" type="button" id="abrir-oferta">
+                Ver formatos e valores
+            </button>
+            <p>
+                Comece pelo Diagnóstico de Carreira: 50 minutos,
+                instrumento próprio e um plano de ação de 90 dias.
+            </p>
+        </div>
+
+        <dialog class="oferta-dialog" id="oferta-dialog" aria-labelledby="oferta-titulo">
+            <div class="oferta-topo">
+                <div>
+                    <div class="section-label">Formatos</div>
+                    <h2 id="oferta-titulo">Diagnóstico<br>de Carreira</h2>
+                </div>
+                <button class="oferta-fechar" type="button" id="fechar-oferta" aria-label="Fechar">×</button>
+            </div>
+
+            <div class="oferta-grid">
+                <article class="oferta-card">
+                    <div class="number">01 — Avulso</div>
+                    <h3>Diagnóstico de Carreira</h3>
+                    <div class="oferta-preco">R$ 1.500</div>
+                    <div class="oferta-parcela">Atendimento de 50 minutos</div>
+                    <ul>
+                        <li>Curadoria do seu momento profissional</li>
+                        <li>Instrumento próprio de diagnóstico</li>
+                        <li>Sessão individual de 50 minutos</li>
+                        <li>Devolutiva escrita com plano de ação de 90 dias</li>
+                    </ul>
+                    <a class="hero-button" href="https://ig.me/m/projeto_autonomas_" target="_blank" rel="noopener noreferrer">
+                        Quero o diagnóstico
+                    </a>
+                </article>
+
+                <article class="oferta-card">
+                    <div class="number">02 — Completo</div>
+                    <h3>Diagnóstico + Acompanhamento de 90 dias</h3>
+                    <div class="oferta-preco">R$ 3.800</div>
+                    <div class="oferta-parcela">Em até 3x</div>
+                    <ul>
+                        <li>Tudo do Diagnóstico de Carreira</li>
+                        <li>Encontros quinzenais durante 90 dias</li>
+                        <li>Suporte entre os encontros</li>
+                    </ul>
+                    <a class="hero-button" href="https://ig.me/m/projeto_autonomas_" target="_blank" rel="noopener noreferrer">
+                        Quero o acompanhamento
+                    </a>
+                </article>
+            </div>
+        </dialog>
     </section>
 
     <section class="quote">
@@ -597,5 +790,19 @@
         @projeto_autonomas_
     </a>
 </footer>
+
+<script>
+    (function () {
+        var dialog = document.getElementById("oferta-dialog");
+        var abrir = document.getElementById("abrir-oferta");
+        var fechar = document.getElementById("fechar-oferta");
+        if (!dialog || !abrir || typeof dialog.showModal !== "function") return;
+        abrir.addEventListener("click", function () { dialog.showModal(); });
+        fechar.addEventListener("click", function () { dialog.close(); });
+        dialog.addEventListener("click", function (e) {
+            if (e.target === dialog) dialog.close();
+        });
+    })();
+</script>
 </body>
 </html>
